@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园生活服务 APP - 设计系统 (Morandi + Glassmorphism)</title>
+<style>
+/* ===== CSS Variables - Morandi Palette ===== */
+:root {
+  --color-primary: #9CAF9A;
+  --color-primary-dark: #7A8D78;
+  --color-secondary: #B8A9B4;
+  --color-accent: #C4A882;
+  --color-cta: #A8B5A0;
+  --color-bg: #F5F0EB;
+  --color-surface: #FAF8F5;
+  --color-text: #4A4450;
+  --color-text-secondary: #8B8490;
+  --color-text-hint: #B5B0B8;
+  --color-border: #E8E3DD;
+  --color-error: #C4A0A0;
+  --color-success: #A0B8A0;
+  --color-warning: #C4B8A0;
+  --color-white: #FFFFFF;
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-bg-strong: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur: 20px;
+  --glass-blur-light: 12px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+  --shadow-sm: 0 2px 8px rgba(74,68,80,0.06);
+  --shadow-md: 0 4px 16px rgba(74,68,80,0.08);
+  --shadow-lg: 0 8px 32px rgba(74,68,80,0.10);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background: #E8E3DD;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 32px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===== Mobile Screen Frame ===== */
+.screen {
+  width: 390px;
+  height: 844px;
+  background: var(--color-bg);
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(74,68,80,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.screen-label {
+  position: absolute;
+  bottom: -28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Status Bar ===== */
+.status-bar {
+  height: 48px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: transparent;
+  position: relative;
+  z-index: 10;
+}
+.status-bar .time { letter-spacing: 0.5px; }
+.status-bar .icons { display: flex; gap: 6px; align-items: center; }
+.status-bar .icons span { font-size: 11px; }
+
+/* ===== AppBar ===== */
+.app-bar {
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 5;
+}
+.app-bar .back-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+  color: var(--color-text);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.app-bar .back-btn:active { transform: scale(0.92); }
+.app-bar .title {
+  font-size: 18px; font-weight: 700;
+  color: var(--color-text);
+  flex: 1;
+}
+.app-bar .action-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+  color: var(--color-text);
+  font-size: 16px;
+}
+.app-bar .action-btn:active { transform: scale(0.92); }
+
+/* ===== Frosted Glass Card ===== */
+.glass-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+.glass-card:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Scrollable Content ===== */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.scroll-content::-webkit-scrollbar { width: 0; }
+
+/* ===== Buttons ===== */
+.btn-primary {
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  width: 100%;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-outline {
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-primary-dark);
+  border: 1.5px solid var(--color-primary);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  width: 100%;
+  transition: all var(--transition-fast);
+}
+.btn-outline:active {
+  background: rgba(156,175,154,0.1);
+  transform: scale(0.97);
+}
+.btn-text {
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+.btn-text:active { opacity: 0.7; }
+
+/* ===== Text Field ===== */
+.input-group { display: flex; flex-direction: column; gap: 6px; }
+.input-label {
+  font-size: 13px; font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-left: 4px;
+}
+.input-label .required { color: var(--color-error); }
+.input-wrapper {
+  position: relative;
+  display: flex; align-items: center;
+}
+.input-field {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  padding: 0 44px 0 16px;
+  font-size: 15px;
+  color: var(--color-text);
+  font-family: var(--font);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(156,175,154,0.15);
+}
+.input-field::placeholder { color: var(--color-text-hint); }
+.input-icon-left {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; color: var(--color-text-hint); pointer-events: none;
+}
+.input-field.has-left-icon { padding-left: 42px; }
+.input-toggle {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  cursor: pointer; color: var(--color-text-hint); font-size: 14px;
+  padding: 8px; background: none; border: none;
+}
+
+/* ===== Bottom Nav ===== */
+.bottom-nav {
+  height: 72px;
+  padding: 8px 16px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--glass-border);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; padding: 4px 12px;
+  transition: transform var(--transition-fast);
+  color: var(--color-text-hint);
+  font-size: 10px; font-weight: 500;
+}
+.nav-item.active { color: var(--color-primary-dark); }
+.nav-item:active { transform: scale(0.92); }
+.nav-item .nav-icon { font-size: 22px; line-height: 1; }
+.nav-item.active .nav-icon { position: relative; }
+.nav-item.active .nav-icon::after {
+  content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: var(--color-primary-dark);
+}
+
+/* ===== Service Card Grid ===== */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.service-card {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 16px 8px;
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  text-align: center;
+}
+.service-card:active { transform: scale(0.94); }
+.service-card .s-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: rgba(156,175,154,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.service-card .s-label {
+  font-size: 12px; font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ===== List Item ===== */
+.list-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+.list-item:active { transform: scale(0.98); }
+.list-item .li-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  background: rgba(156,175,154,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.list-item .li-content { flex: 1; min-width: 0; }
+.list-item .li-title {
+  font-size: 15px; font-weight: 600; color: var(--color-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.list-item .li-desc {
+  font-size: 13px; color: var(--color-text-secondary);
+  margin-top: 2px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.list-item .li-meta {
+  font-size: 11px; color: var(--color-text-hint);
+  margin-top: 4px;
+  display: flex; gap: 10px;
+}
+.list-item .li-arrow {
+  color: var(--color-text-hint); font-size: 14px; flex-shrink: 0;
+}
+
+/* ===== Section Header ===== */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 0;
+}
+.section-title {
+  font-size: 17px; font-weight: 700;
+  color: var(--color-text);
+}
+.section-more {
+  font-size: 13px; font-weight: 600;
+  color: var(--color-primary-dark);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+.section-more:active { opacity: 0.7; }
+
+/* ===== Chips / Badges ===== */
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px; font-weight: 600;
+  font-family: var(--font);
+}
+.chip-primary { background: rgba(156,175,154,0.15); color: var(--color-primary-dark); }
+.chip-success { background: rgba(160,184,160,0.15); color: #6B8F6B; }
+.chip-warning { background: rgba(196,184,160,0.15); color: #8F7F5B; }
+.chip-error { background: rgba(196,160,160,0.15); color: #8F6B6B; }
+
+/* ===== Tab Bar ===== */
+.tab-bar {
+  display: flex;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  gap: 4px;
+}
+.tab-item {
+  flex: 1; text-align: center;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  font-size: 13px; font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+}
+.tab-item.active {
+  background: var(--color-white);
+  color: var(--color-primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== FAB ===== */
+.fab {
+  position: absolute;
+  bottom: 100px; right: 20px;
+  width: 52px; height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--transition-spring), box-shadow var(--transition-fast);
+  z-index: 20;
+}
+.fab:active {
+  transform: scale(0.9);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Skeleton Loading ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.3) 25%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ===== Dialog ===== */
+.dialog-overlay {
+  position: absolute; inset: 0;
+  background: rgba(74,68,80,0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.dialog-box {
+  width: 300px;
+  padding: 24px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.dialog-title { font-size: 17px; font-weight: 700; color: var(--color-text); margin-bottom: 8px; }
+.dialog-desc { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px; line-height: 1.5; }
+.dialog-actions { display: flex; gap: 10px; }
+.dialog-actions .btn-outline { flex: 1; }
+.dialog-actions .btn-primary { flex: 1; }
+
+/* ===== Page Content ===== */
+.page-content {
+  display: flex; flex-direction: column;
+  height: calc(844px - 48px);
+}
+
+/* ===== Weather Card ===== */
+.weather-card {
+  padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, rgba(196,168,130,0.2), rgba(156,175,154,0.2));
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.weather-left { display: flex; align-items: center; gap: 12px; }
+.weather-icon { font-size: 36px; }
+.weather-temp { font-size: 28px; font-weight: 700; color: var(--color-text); }
+.weather-desc { font-size: 13px; color: var(--color-text-secondary); }
+.weather-right { text-align: right; }
+.weather-city { font-size: 14px; font-weight: 600; color: var(--color-text); }
+.weather-date { font-size: 12px; color: var(--color-text-secondary); }
+
+/* ===== Profile Card ===== */
+.profile-card {
+  padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.profile-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: white;
+  border: 3px solid var(--glass-border);
+  flex-shrink: 0;
+}
+.profile-info { flex: 1; }
+.profile-name { font-size: 18px; font-weight: 700; color: var(--color-text); }
+.profile-detail { font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
+.profile-edit { font-size: 13px; font-weight: 600; color: var(--color-primary-dark); }
+
+/* ===== Activity Card ===== */
+.activity-card {
+  overflow: hidden;
+}
+.activity-card .ac-cover {
+  height: 140px;
+  background: linear-gradient(135deg, rgba(156,175,154,0.3), rgba(184,169,180,0.3));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px;
+}
+.activity-card .ac-body {
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.activity-card .ac-title { font-size: 16px; font-weight: 700; color: var(--color-text); }
+.activity-card .ac-meta { font-size: 12px; color: var(--color-text-secondary); display: flex; gap: 12px; }
+.activity-card .ac-footer { display: flex; align-items: center; justify-content: space-between; }
+
+/* ===== Splash ===== */
+.splash-content {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px; padding: 40px;
+  background: linear-gradient(180deg, #F5F0EB 0%, #E8E3DD 100%);
+}
+.splash-logo {
+  width: 80px; height: 80px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px;
+  box-shadow: var(--shadow-lg);
+}
+.splash-title { font-size: 26px; font-weight: 700; color: var(--color-text); }
+.splash-subtitle { font-size: 14px; color: var(--color-text-secondary); }
+.splash-loader {
+  width: 32px; height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 20px; gap: 12px; text-align: center;
+}
+.empty-icon {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: rgba(156,175,154,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+}
+.empty-title { font-size: 16px; font-weight: 600; color: var(--color-text-secondary); }
+.empty-desc { font-size: 13px; color: var(--color-text-hint); }
+
+/* ===== Submit Bar ===== */
+.submit-bar {
+  padding: 16px 20px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ===== Image Picker ===== */
+.image-picker {
+  display: flex; gap: 10px;
+}
+.image-pick-box {
+  width: 72px; height: 72px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--color-border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; color: var(--color-text-hint); font-size: 10px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+}
+.image-pick-box:hover { border-color: var(--color-primary); }
+.image-pick-box .ip-icon { font-size: 24px; }
+
+/* ===== Detail Content ===== */
+.detail-header { padding: 0 20px; }
+.detail-title { font-size: 22px; font-weight: 700; color: var(--color-text); line-height: 1.3; }
+.detail-meta { display: flex; gap: 16px; margin-top: 8px; font-size: 13px; color: var(--color-text-secondary); }
+.detail-divider { height: 1px; background: var(--glass-border); margin: 16px 20px; }
+.detail-body { padding: 0 20px; font-size: 15px; color: var(--color-text); line-height: 1.8; }
+
+/* ===== Toggle Button Group ===== */
+.toggle-group {
+  display: flex; gap: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur-light));
+  -webkit-backdrop-filter: blur(var(--glass-blur-light));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.toggle-btn {
+  flex: 1; padding: 12px;
+  text-align: center; font-size: 14px; font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer; border: none; background: transparent;
+  font-family: var(--font);
+  transition: all var(--transition-fast);
+}
+.toggle-btn.active {
+  background: var(--color-white);
+  color: var(--color-primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Form Section ===== */
+.form-section { padding: 0 20px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ===== Responsive grid layout for screens ===== */
+@media (max-width: 860px) {
+  body { padding: 16px; gap: 16px; }
+}
+
+/* Float animation for cards */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.float-anim { animation: float 3s ease-in-out infinite; }
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. SPLASH SCREEN ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="splash-content">
+      <div class="splash-logo float-anim">🎓</div>
+      <div class="splash-title">校园生活服务</div>
+      <div class="splash-subtitle">让校园生活更简单</div>
+      <div class="splash-loader"></div>
+    </div>
+  </div>
+  <div class="screen-label">1. 启动页 Splash</div>
+</div>
+
+<!-- ===== 2. LOGIN PAGE ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="scroll-content" style="justify-content: center; flex: 1; gap: 20px;">
+      <div style="text-align:center;margin-bottom:8px;">
+        <div class="splash-logo float-anim" style="width:64px;height:64px;font-size:32px;margin:0 auto 12px;">🎓</div>
+        <div class="splash-title" style="font-size:24px;">欢迎回来</div>
+        <div style="font-size:14px;color:var(--color-text-secondary);margin-top:4px;">登录你的校园账号</div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">账号 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <span class="input-icon-left">👤</span>
+          <input class="input-field has-left-icon" placeholder="请输入学号/账号" value="2024001">
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">密码 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <span class="input-icon-left">🔒</span>
+          <input class="input-field has-left-icon" type="password" placeholder="请输入密码" value="123456">
+          <button class="input-toggle">👁</button>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:4px;">登 录</button>
+      <div style="text-align:center;">
+        <button class="btn-text">还没有账号？立即注册 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">2. 登录页 Login</div>
+</div>
+
+<!-- ===== 3. REGISTER PAGE ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">创建账号</div>
+    </div>
+    <div class="scroll-content">
+      <div class="input-group">
+        <div class="input-label">学号/账号 <span class="required">*</span></div>
+        <input class="input-field" placeholder="请输入学号">
+      </div>
+      <div class="input-group">
+        <div class="input-label">昵称 <span class="required">*</span></div>
+        <input class="input-field" placeholder="请输入昵称">
+      </div>
+      <div class="input-group">
+        <div class="input-label">密码 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <input class="input-field" type="password" placeholder="请设置密码（至少6位）">
+          <button class="input-toggle">👁</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">确认密码 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <input class="input-field" type="password" placeholder="请再次输入密码">
+          <button class="input-toggle">👁</button>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:8px;">注 册</button>
+      <div style="text-align:center;">
+        <button class="btn-text">已有账号？立即登录 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">3. 注册页 Register</div>
+</div>
+
+<!-- ===== 4. HOME PAGE ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="title">校园生活服务</div>
+      <div class="action-btn">🔔</div>
+    </div>
+    <div class="scroll-content">
+      <!-- Weather Card -->
+      <div class="weather-card glass-card">
+        <div class="weather-left">
+          <div class="weather-icon">☀️</div>
+          <div>
+            <div class="weather-temp">26°C</div>
+            <div class="weather-desc">晴转多云</div>
+          </div>
+        </div>
+        <div class="weather-right">
+          <div class="weather-city">上海 · 松江</div>
+          <div class="weather-date">2026-06-13 星期一</div>
+        </div>
+      </div>
+
+      <!-- Announcement Banner -->
+      <div class="glass-card" style="padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">📢</span>
+          <span style="font-size:14px;font-weight:700;color:var(--color-text);">校园公告</span>
+        </div>
+        <div style="font-size:15px;font-weight:600;color:var(--color-text);">关于2026年暑假放假安排的通知</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);margin-top:4px;">各学院、各部门：根据学校工作安排...</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <span style="font-size:12px;color:var(--color-text-hint);">2026-06-10</span>
+          <span style="font-size:13px;font-weight:600;color:var(--color-primary-dark);">更多 →</span>
+        </div>
+      </div>
+
+      <!-- Service Grid -->
+      <div class="section-header">
+        <div class="section-title">常用服务</div>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="s-icon">📋</div>
+          <div class="s-label">校园公告</div>
+        </div>
+        <div class="service-card">
+          <div class="s-icon">🔧</div>
+          <div class="s-label">报修申请</div>
+        </div>
+        <div class="service-card">
+          <div class="s-icon">🎒</div>
+          <div class="s-label">失物招领</div>
+        </div>
+        <div class="service-card">
+          <div class="s-icon">🎉</div>
+          <div class="s-label">活动报名</div>
+        </div>
+        <div class="service-card">
+          <div class="s-icon">💬</div>
+          <div class="s-label">意见反馈</div>
+        </div>
+        <div class="service-card">
+          <div class="s-icon">👤</div>
+          <div class="s-label">个人中心</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <span>首页</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">📋</div>
+        <span>公告</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">🔧</div>
+        <span>服务</span>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">👤</div>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">4. 首页 Home</div>
+</div>
+
+<!-- ===== 5. NOTICE LIST ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">校园公告</div>
+    </div>
+    <div class="scroll-content">
+      <div class="list-item">
+        <div class="li-icon">📢</div>
+        <div class="li-content">
+          <div class="li-title">关于2026年暑假放假安排的通知</div>
+          <div class="li-desc">各学院、各部门：根据学校工作安排，现将2026年暑假放假安排通知如下...</div>
+          <div class="li-meta"><span>📅 2026-06-10</span><span>👤 教务处</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">📢</div>
+        <div class="li-content">
+          <div class="li-title">关于期末考试安排的通知</div>
+          <div class="li-desc">本学期期末考试将于2026年6月22日至7月3日进行，请各位同学做好准备...</div>
+          <div class="li-meta"><span>📅 2026-06-08</span><span>👤 教务处</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">📢</div>
+        <div class="li-content">
+          <div class="li-title">关于校园网络维护的公告</div>
+          <div class="li-desc">定于6月15日23:00至6月16日6:00进行校园网络设备升级维护...</div>
+          <div class="li-meta"><span>📅 2026-06-05</span><span>👤 信息中心</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">📢</div>
+        <div class="li-content">
+          <div class="li-title">关于举办校园歌手大赛的通知</div>
+          <div class="li-desc">为丰富校园文化生活，校团委决定举办2026年校园歌手大赛，欢迎报名...</div>
+          <div class="li-meta"><span>📅 2026-06-01</span><span>👤 校团委</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">5. 公告列表 Notice List</div>
+</div>
+
+<!-- ===== 6. NOTICE DETAIL ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">公告详情</div>
+    </div>
+    <div class="scroll-content">
+      <div class="detail-header">
+        <div class="detail-title">关于2026年暑假放假安排的通知</div>
+        <div class="detail-meta">
+          <span>👤 教务处</span>
+          <span>📅 2026-06-10 14:30</span>
+        </div>
+      </div>
+      <div class="detail-divider"></div>
+      <div class="detail-body">
+        <p style="margin-bottom:12px;">各学院、各部门：</p>
+        <p style="margin-bottom:12px;">根据学校工作安排，现将2026年暑假放假安排通知如下：</p>
+        <p style="margin-bottom:8px;font-weight:700;">一、学生放假时间</p>
+        <p style="margin-bottom:12px;">2026年7月10日（星期五）至2026年8月28日（星期五），共计50天。8月29日、30日报到注册，8月31日正式上课。</p>
+        <p style="margin-bottom:8px;font-weight:700;">二、教职工放假时间</p>
+        <p style="margin-bottom:12px;">2026年7月13日（星期一）至2026年8月26日（星期三），共计45天。8月27日正式上班。</p>
+        <p style="margin-bottom:8px;font-weight:700;">三、工作要求</p>
+        <p>请各部门在放假前做好安全检查，妥善安排假期值班工作，确保校园安全稳定。祝全体师生假期愉快！</p>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">6. 公告详情 Notice Detail</div>
+</div>
+
+<!-- ===== 7. REPAIR FORM ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">报修申请</div>
+    </div>
+    <div class="scroll-content">
+      <div class="input-group">
+        <div class="input-label">报修类型 <span class="required">*</span></div>
+        <div style="position:relative;">
+          <input class="input-field" placeholder="请选择报修类型" value="水电故障" readonly style="color:var(--color-text);">
+          <span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--color-text-hint);">▼</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">报修地点 <span class="required">*</span></div>
+        <input class="input-field" placeholder="例如：3号宿舍楼502室" value="3号宿舍楼502室">
+      </div>
+      <div class="input-group">
+        <div class="input-label">问题描述 <span class="required">*</span></div>
+        <textarea class="input-field" placeholder="请详细描述故障情况..." style="height:120px;padding:14px 16px;resize:none;font-family:var(--font);">水龙头持续漏水，无法完全关闭，已造成水资源浪费，需要尽快维修。</textarea>
+        <div style="text-align:right;font-size:11px;color:var(--color-text-hint);">28/500</div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">上传图片（选填，最多3张）</div>
+        <div class="image-picker">
+          <div class="image-pick-box"><span class="ip-icon">📷</span><span>拍照/上传</span></div>
+          <div class="image-pick-box" style="background:rgba(156,175,154,0.1);border-style:solid;border-color:var(--color-primary);">📸</div>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:8px;">提交报修</button>
+    </div>
+  </div>
+  <div class="screen-label">7. 报修提交 Repair Form</div>
+</div>
+
+<!-- ===== 8. REPAIR LIST ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">我的报修</div>
+    </div>
+    <div class="scroll-content">
+      <div class="list-item">
+        <div class="li-icon">💧</div>
+        <div class="li-content">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="li-title" style="flex:1;">水电故障</div>
+            <span class="chip chip-warning">处理中</span>
+          </div>
+          <div class="li-desc">3号宿舍楼502室 - 水龙头漏水，无法关闭</div>
+          <div class="li-meta"><span>📅 2026-06-12</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">🪟</div>
+        <div class="li-content">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="li-title" style="flex:1;">门窗家具</div>
+            <span class="chip chip-success">已完成</span>
+          </div>
+          <div class="li-desc">图书馆3楼自习室 - 窗户关不上</div>
+          <div class="li-meta"><span>📅 2026-06-01</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">🌐</div>
+        <div class="li-content">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="li-title" style="flex:1;">网络故障</div>
+            <span class="chip chip-primary">待处理</span>
+          </div>
+          <div class="li-desc">教学楼A栋201室 - 网络端口无法连接</div>
+          <div class="li-meta"><span>📅 2026-06-13</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+    </div>
+    <button class="fab">+</button>
+  </div>
+  <div class="screen-label">8. 报修记录 Repair List</div>
+</div>
+
+<!-- ===== 9. LOST & FOUND LIST ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">失物招领</div>
+    </div>
+    <div class="scroll-content">
+      <div class="tab-bar">
+        <button class="tab-item active">全部</button>
+        <button class="tab-item">失物</button>
+        <button class="tab-item">招领</button>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">💳</div>
+        <div class="li-content">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="li-title" style="flex:1;">校园卡</div>
+            <span class="chip chip-warning">失物</span>
+          </div>
+          <div class="li-desc">在图书馆二楼捡到一张校园卡，卡号后四位1234</div>
+          <div class="li-meta"><span>📍 图书馆</span><span>🕐 06-12</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">🔑</div>
+        <div class="li-content">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="li-title" style="flex:1;">钥匙串</div>
+            <span class="chip chip-success">招领</span>
+          </div>
+          <div class="li-desc">捡到一串钥匙，上面有蓝色小熊挂件</div>
+          <div class="li-meta"><span>📍 教学楼A</span><span>🕐 06-11</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+      <div class="list-item">
+        <div class="li-icon">📱</div>
+        <div class="li-content">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="li-title" style="flex:1;">蓝牙耳机</div>
+            <span class="chip chip-warning">失物</span>
+          </div>
+          <div class="li-desc">白色AirPods充电仓，在食堂丢失</div>
+          <div class="li-meta"><span>📍 第二食堂</span><span>🕐 06-10</span></div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+    </div>
+    <button class="fab">+</button>
+  </div>
+  <div class="screen-label">9. 失物招领 Lost & Found</div>
+</div>
+
+<!-- ===== 10. LOST & FOUND FORM ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">发布信息</div>
+    </div>
+    <div class="scroll-content">
+      <div class="input-group">
+        <div class="input-label">信息类型 <span class="required">*</span></div>
+        <div class="toggle-group">
+          <button class="toggle-btn active">🔍 失物</button>
+          <button class="toggle-btn">📢 招领</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">物品名称 <span class="required">*</span></div>
+        <input class="input-field" placeholder="例如：校园卡、钥匙串">
+      </div>
+      <div class="input-group">
+        <div class="input-label">详细描述 <span class="required">*</span></div>
+        <textarea class="input-field" placeholder="描述物品特征、丢失/拾取地点..." style="height:100px;padding:14px 16px;resize:none;font-family:var(--font);"></textarea>
+      </div>
+      <div class="input-group">
+        <div class="input-label">地点 <span class="required">*</span></div>
+        <input class="input-field" placeholder="例如：图书馆二楼">
+      </div>
+      <div class="input-group">
+        <div class="input-label">联系方式 <span class="required">*</span></div>
+        <input class="input-field" placeholder="请输入手机号/微信号">
+      </div>
+      <button class="btn-primary" style="margin-top:8px;">发 布</button>
+    </div>
+  </div>
+  <div class="screen-label">10. 发布失物招领 L&F Form</div>
+</div>
+
+<!-- ===== 11. ACTIVITY LIST ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">校园活动</div>
+    </div>
+    <div class="scroll-content">
+      <div class="activity-card glass-card">
+        <div class="ac-cover">🎤</div>
+        <div class="ac-body">
+          <div class="ac-title">校园歌手大赛</div>
+          <div class="ac-meta"><span>📅 06-20 19:00</span><span>📍 大礼堂</span></div>
+          <div class="ac-footer">
+            <span style="font-size:13px;color:var(--color-text-secondary);">👥 126人已报名</span>
+            <span class="chip chip-warning">热招中</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card glass-card">
+        <div class="ac-cover">🏀</div>
+        <div class="ac-body">
+          <div class="ac-title">春季篮球联赛</div>
+          <div class="ac-meta"><span>📅 06-15 14:00</span><span>📍 体育馆</span></div>
+          <div class="ac-footer">
+            <span style="font-size:13px;color:var(--color-text-secondary);">👥 48人已报名</span>
+            <span class="chip chip-primary">即将开始</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card glass-card">
+        <div class="ac-cover">📚</div>
+        <div class="ac-body">
+          <div class="ac-title">读书分享会</div>
+          <div class="ac-meta"><span>📅 06-18 15:00</span><span>📍 图书馆报告厅</span></div>
+          <div class="ac-footer">
+            <span style="font-size:13px;color:var(--color-text-secondary);">👥 32人已报名</span>
+            <span class="chip chip-primary">即将开始</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-label">11. 活动列表 Activity List</div>
+</div>
+
+<!-- ===== 12. ACTIVITY DETAIL ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">活动详情</div>
+    </div>
+    <div class="scroll-content">
+      <div class="ac-cover" style="border-radius:16px;height:180px;font-size:64px;margin:0;">🎤</div>
+      <div class="detail-header">
+        <div class="detail-title">校园歌手大赛</div>
+        <div class="detail-meta">
+          <span>📅 2026-06-20 19:00</span>
+          <span>📍 大礼堂</span>
+        </div>
+        <div class="detail-meta" style="margin-top:4px;">
+          <span>👥 126人已报名 / 200人限额</span>
+          <span class="chip chip-warning">热招中</span>
+        </div>
+      </div>
+      <div class="detail-divider"></div>
+      <div class="detail-body">
+        <p style="margin-bottom:8px;font-weight:700;">活动详情</p>
+        <p>为丰富校园文化生活，展现当代大学生青春风采，校团委决定举办2026年校园歌手大赛。欢迎广大同学踊跃报名参加！</p>
+        <p style="margin-top:12px;"><b>参赛要求：</b></p>
+        <p>1. 参赛曲目内容健康向上</p>
+        <p>2. 演唱形式不限（独唱、合唱均可）</p>
+        <p>3. 每位选手准备2首歌曲</p>
+        <p style="margin-top:12px;"><b>奖项设置：</b></p>
+        <p>一等奖1名、二等奖2名、三等奖3名、优秀奖若干</p>
+      </div>
+    </div>
+    <div class="submit-bar">
+      <button class="btn-primary">立即报名 (126/200)</button>
+    </div>
+  </div>
+  <div class="screen-label">12. 活动详情 Activity Detail</div>
+</div>
+
+<!-- ===== 13. FEEDBACK ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">意见反馈</div>
+    </div>
+    <div class="scroll-content">
+      <div class="input-group">
+        <div class="input-label">反馈内容 <span class="required">*</span></div>
+        <textarea class="input-field" placeholder="请描述你的问题或建议..." style="height:160px;padding:14px 16px;resize:none;font-family:var(--font);"></textarea>
+        <div style="text-align:right;font-size:11px;color:var(--color-text-hint);">0/500</div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">联系方式（选填）</div>
+        <input class="input-field" placeholder="手机号/邮箱，方便我们回复">
+      </div>
+      <button class="btn-primary" style="margin-top:8px;">提交反馈</button>
+    </div>
+  </div>
+  <div class="screen-label">13. 意见反馈 Feedback</div>
+</div>
+
+<!-- ===== 14. PROFILE ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">个人中心</div>
+    </div>
+    <div class="scroll-content">
+      <div class="profile-card glass-card">
+        <div class="profile-avatar">😊</div>
+        <div class="profile-info">
+          <div class="profile-name">张三</div>
+          <div class="profile-detail">学号：2024001</div>
+          <div class="profile-detail">手机：138****5678</div>
+        </div>
+        <div class="profile-edit">编辑资料 →</div>
+      </div>
+
+      <div class="glass-card" style="overflow:hidden;">
+        <div class="list-item" style="border:none;border-radius:0;background:transparent;backdrop-filter:none;border-bottom:1px solid var(--glass-border);">
+          <div class="li-icon" style="background:rgba(156,175,154,0.12);">📋</div>
+          <div class="li-content"><div class="li-title">我的报修</div></div>
+          <div class="li-arrow">→</div>
+        </div>
+        <div class="list-item" style="border:none;border-radius:0;background:transparent;backdrop-filter:none;border-bottom:1px solid var(--glass-border);">
+          <div class="li-icon" style="background:rgba(196,168,130,0.12);">🎒</div>
+          <div class="li-content"><div class="li-title">我的失物招领</div></div>
+          <div class="li-arrow">→</div>
+        </div>
+        <div class="list-item" style="border:none;border-radius:0;background:transparent;backdrop-filter:none;">
+          <div class="li-icon" style="background:rgba(184,169,180,0.12);">🎉</div>
+          <div class="li-content"><div class="li-title">我的活动报名</div></div>
+          <div class="li-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="overflow:hidden;">
+        <div class="list-item" style="border:none;border-radius:0;background:transparent;backdrop-filter:none;border-bottom:1px solid var(--glass-border);">
+          <div class="li-icon" style="background:rgba(156,175,154,0.12);">🔒</div>
+          <div class="li-content"><div class="li-title">修改密码</div></div>
+          <div class="li-arrow">→</div>
+        </div>
+        <div class="list-item" style="border:none;border-radius:0;background:transparent;backdrop-filter:none;">
+          <div class="li-icon" style="background:rgba(184,169,180,0.12);">ℹ️</div>
+          <div class="li-content"><div class="li-title">关于我们</div></div>
+          <div class="li-arrow">→</div>
+        </div>
+      </div>
+
+      <button class="btn-outline" style="border-color:var(--color-error);color:var(--color-error);">退出登录</button>
+    </div>
+  </div>
+  <div class="screen-label">14. 个人中心 Profile</div>
+</div>
+
+<!-- ===== 15. EDIT PROFILE ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">编辑资料</div>
+    </div>
+    <div class="scroll-content">
+      <div style="display:flex;flex-direction:column;align-items:center;padding:16px 0;">
+        <div class="profile-avatar" style="width:80px;height:80px;font-size:36px;position:relative;cursor:pointer;">
+          😊
+          <div style="position:absolute;bottom:0;right:0;width:28px;height:28px;border-radius:50%;background:var(--color-primary);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid white;">📷</div>
+        </div>
+        <div style="font-size:12px;color:var(--color-text-hint);margin-top:8px;">点击更换头像</div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">昵称</div>
+        <input class="input-field" value="张三">
+      </div>
+      <div class="input-group">
+        <div class="input-label">手机号</div>
+        <input class="input-field" value="13812345678">
+      </div>
+      <button class="btn-primary" style="margin-top:8px;">保存修改</button>
+    </div>
+  </div>
+  <div class="screen-label">15. 编辑资料 Edit Profile</div>
+</div>
+
+<!-- ===== 16. CHANGE PASSWORD ===== -->
+<div class="screen">
+  <div class="page-content">
+    <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>●●●●○</span><span>WiFi</span><span>🔋</span></div></div>
+    <div class="app-bar">
+      <div class="back-btn">←</div>
+      <div class="title">修改密码</div>
+    </div>
+    <div class="scroll-content">
+      <div class="input-group">
+        <div class="input-label">旧密码 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <input class="input-field" type="password" placeholder="请输入旧密码">
+          <button class="input-toggle">👁</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">新密码 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <input class="input-field" type="password" placeholder="请输入新密码（至少6位）">
+          <button class="input-toggle">👁</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-label">确认新密码 <span class="required">*</span></div>
+        <div class="input-wrapper">
+          <input class="input-field" type="password" placeholder="请再次输入新密码">
+          <button class="input-toggle">👁</button>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:8px;">确认修改</button>
+    </div>
+  </div>
+  <div class="screen-label">16. 修改密码 Change Password</div>
+</div>
+
+</body>
+</html>

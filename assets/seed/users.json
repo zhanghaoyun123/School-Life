@@ -1,0 +1,62 @@
+[
+  {
+    "studentId": "2021001001",
+    "name": "张三",
+    "idCardLast6": "011234",
+    "passwordHash": "<SHA-256 of '011234'>",
+    "phone": "13800138001",
+    "email": "zhangsan@school.edu.cn",
+    "department": "计算机学院",
+    "major": "软件工程",
+    "grade": 2021,
+    "passwordChanged": false
+  },
+  {
+    "studentId": "2021001002",
+    "name": "李四",
+    "idCardLast6": "022345",
+    "passwordHash": "<SHA-256 of '022345'>",
+    "phone": "13800138002",
+    "email": "lisi@school.edu.cn",
+    "department": "计算机学院",
+    "major": "人工智能",
+    "grade": 2021,
+    "passwordChanged": false
+  },
+  {
+    "studentId": "2021001003",
+    "name": "王五",
+    "idCardLast6": "033456",
+    "passwordHash": "<SHA-256 of '033456'>",
+    "phone": "13800138003",
+    "email": "wangwu@school.edu.cn",
+    "department": "电子信息学院",
+    "major": "通信工程",
+    "grade": 2021,
+    "passwordChanged": false
+  },
+  {
+    "studentId": "2021001004",
+    "name": "赵六",
+    "idCardLast6": "044567",
+    "passwordHash": "<SHA-256 of '044567'>",
+    "phone": "13800138004",
+    "email": "zhaoliu@school.edu.cn",
+    "department": "机械学院",
+    "major": "机械设计",
+    "grade": 2021,
+    "passwordChanged": false
+  },
+  {
+    "studentId": "2021001005",
+    "name": "钱七",
+    "idCardLast6": "055678",
+    "passwordHash": "<SHA-256 of '055678'>",
+    "phone": "13800138005",
+    "email": "qianqi@school.edu.cn",
+    "department": "外国语学院",
+    "major": "英语",
+    "grade": 2021,
+    "passwordChanged": false
+  }
+]

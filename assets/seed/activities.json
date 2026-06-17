@@ -1,0 +1,72 @@
+[
+  {
+    "id": "a001",
+    "title": "人工智能前沿技术讲座",
+    "description": "邀请知名学者讲解大模型、多模态等前沿话题，欢迎全校师生参加。讲座后设有问答环节，现场互动有机会获得精美礼品。",
+    "location": "主楼报告厅",
+    "startTime": "2026-06-20T19:00:00Z",
+    "endTime": "2026-06-20T21:00:00Z",
+    "maxParticipants": 200,
+    "currentParticipants": 43,
+    "organizer": "计算机学院",
+    "coverPath": "",
+    "category": "讲座",
+    "status": "upcoming"
+  },
+  {
+    "id": "a002",
+    "title": "校园歌手大赛",
+    "description": "展现歌喉，追逐梦想。报名截止6月20日，入围选手将在决赛舞台上一展风采。冠军将代表学校参加市级比赛。",
+    "location": "大学生活动中心",
+    "startTime": "2026-06-25T18:30:00Z",
+    "endTime": "2026-06-25T22:00:00Z",
+    "maxParticipants": 50,
+    "currentParticipants": 28,
+    "organizer": "校学生会",
+    "coverPath": "",
+    "category": "文艺",
+    "status": "upcoming"
+  },
+  {
+    "id": "a003",
+    "title": "校园马拉松",
+    "description": "5km/10km 两个组别，沿校园主干道环绕，途经图书馆、教学楼、体育场等标志建筑。完赛即可获得定制奖牌一枚。",
+    "location": "田径场",
+    "startTime": "2026-06-16T08:00:00Z",
+    "endTime": "2026-06-18T12:00:00Z",
+    "maxParticipants": 500,
+    "currentParticipants": 320,
+    "organizer": "体育部",
+    "coverPath": "",
+    "category": "体育",
+    "status": "ongoing"
+  },
+  {
+    "id": "a004",
+    "title": "创业沙龙：如何拿到第一笔融资",
+    "description": "邀请三位校友企业家分享从0到1的创业历程，涵盖商业计划书撰写、投资人沟通技巧、股权分配等实战内容。",
+    "location": "创新创业学院",
+    "startTime": "2026-06-01T14:00:00Z",
+    "endTime": "2026-06-01T17:00:00Z",
+    "maxParticipants": 80,
+    "currentParticipants": 80,
+    "organizer": "创新创业学院",
+    "coverPath": "",
+    "category": "讲座",
+    "status": "finished"
+  },
+  {
+    "id": "a005",
+    "title": "机器人对抗赛",
+    "description": "团队报名，每队3-5人，冠军奖金5000元。参赛队伍需自行设计并组装机器人，在指定场地完成对抗任务。",
+    "location": "工程训练中心",
+    "startTime": "2026-06-15T09:00:00Z",
+    "endTime": "2026-06-15T18:00:00Z",
+    "maxParticipants": 30,
+    "currentParticipants": 12,
+    "organizer": "机器人协会",
+    "coverPath": "",
+    "category": "比赛",
+    "status": "cancelled"
+  }
+]

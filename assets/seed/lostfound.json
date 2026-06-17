@@ -1,0 +1,64 @@
+[
+  {
+    "id": "l001",
+    "studentId": "2021001002",
+    "type": "lost",
+    "title": "丢失黑色双肩包",
+    "description": "3月20日在图书馆三楼自习室丢失，内有课本和笔记本...",
+    "location": "图书馆三楼",
+    "contact": "李四 13800138002",
+    "status": "open"
+  },
+  {
+    "id": "l002",
+    "studentId": "2021001003",
+    "type": "found",
+    "title": "捡到一串钥匙",
+    "description": "3月22日在食堂门口捡到，含3把钥匙和一个挂件...",
+    "location": "一食堂门口",
+    "contact": "王五 13800138003",
+    "status": "open"
+  },
+  {
+    "id": "l003",
+    "studentId": "2021001004",
+    "type": "lost",
+    "title": "丢失水杯",
+    "description": "保温杯，黑色，杯身有'加油'字样贴纸...",
+    "location": "体育馆",
+    "contact": "赵六 13800138004",
+    "status": "open"
+  },
+  {
+    "id": "l004",
+    "studentId": "2021001001",
+    "type": "secondhand",
+    "title": "二手大学英语精读课本（上下册）",
+    "description": "上下册全套，几乎全新，9成新，原价90元...",
+    "location": "东校区",
+    "contact": "张三 13800138001",
+    "price": 35.0,
+    "status": "open"
+  },
+  {
+    "id": "l005",
+    "studentId": "2021001005",
+    "type": "secondhand",
+    "title": "二手山地自行车",
+    "description": "捷安特牌，21速，骑行不到100公里...",
+    "location": "西校区",
+    "contact": "钱七 13800138005",
+    "price": 580.0,
+    "status": "open"
+  },
+  {
+    "id": "l006",
+    "studentId": "2021001002",
+    "type": "found",
+    "title": "捡到校园卡",
+    "description": "学号20210020XX，李姓同学，请联系认领...",
+    "location": "教学楼A座",
+    "contact": "李四 13800138002",
+    "status": "closed"
+  }
+]
